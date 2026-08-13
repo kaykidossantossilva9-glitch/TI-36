@@ -1,0 +1,380 @@
+/* #region de configurações  */
+
+/* Reset no css */
+
+* {
+    font-family: 'Montserrat', sans-serif;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    color: var(--cor-texto);
+
+}
+
+
+/* O root me ajuda a guardar os estilos do site em variaveis reutilizaveis  */
+:root {
+
+    /* Variveis de cores  */
+    --cor-fundo: #0B0813;
+    --cor-titulo: white;
+    --cor-texto: #B6AACC;
+    --cor-destaque-roxo: #6B21D8;
+    --cor-brilho-hover: #9B4DFF;
+
+}
+
+
+/* Estilização dos titulos  */
+
+h1,
+h2,
+h3,
+h4 {
+
+    color: var(--cor-titulo);
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+  font-size: 35px;
+}
+
+
+
+/* estilização do selcetion  */
+::selection {
+    background-color: var(--cor-destaque-roxo);
+    color: white;
+}
+
+
+/* Estilização da scrolbar  */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--cor-fundo);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--cor-destaque-roxo);
+
+}
+
+/* Estilização do fundo do site  */
+
+body {
+    /* o DVH (A visualização dinamica de altura) vai pegar os 100% da alktura de cada dispositivo  */
+    min-height: 100dvh;
+
+    /* Necessário para futuros elementos posicionados para que utilizem o body como referencia */
+    position: relative;
+    /* Limita e esconde qualquer coisa que ultrapasse os limites do body  */
+    overflow-x: hidden;
+    /* Define as 3 camadas do background fixas  */
+    background-attachment: fixed, fixed, fixed;
+
+    background-color: var(--cor-fundo);
+
+    background-image:
+        /* Camada 1: linhas verticais finas do grid  */
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        /* Camada 2: Linhas horizontais finas do grid  */
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        /* Camada 3: Brilho roxo radial centralizado  */
+        radial-gradient(circle at 50% 40%,
+            #763ec1 0%,
+            #5e28b6 6%,
+            #3a1678 16%,
+            #200d40 32%,
+            #06020f 55%);
+    /* Tamnho da repetição de cada camada, na mesma ordem do background-image acima  */
+    background-size:
+        /* Espaçamento entre as linhas verticais do grid  */
+        80px 80px,
+        /* Espaçamento entre as linhas horizontais do grid  */
+        80px 80px,
+        /* O gradiente ocupa 100% do body */
+        100% 100%;
+
+    /* Define como cada camada vai repetir, na mesma ordem acima */
+    background-repeat:
+        /* Grid vertical se repete infinitamente até cobrir a tela  */
+        repeat,
+        /* Grid horizontal se repete infinitamente até cobrir a tela */
+        repeat,
+        /* o Circulo aparece só uma vez, centralizado sem repetição  */
+        no-repeat;
+}
+
+/* Estilização da classe container  */
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 100%;
+}
+
+/* Estilização do titulo */
+
+.titulo {
+    height: 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    hr {
+        border: none;
+        height: 3px;
+        background-color: var(--cor-brilho-hover);
+        width: 90px;
+    }
+
+}
+
+
+/* #endregion */
+
+
+/* #region Cabeçalho do site  */
+
+header {
+    width: 100%;
+    height: 130px;
+    position: fixed;
+    z-index: 999;
+
+    .container {
+        background-color: #7b3adc29;
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        margin-top: 15px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+
+        img {
+            width: 80px;
+        }
+
+
+        nav {
+            width: 40%;
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+
+
+            a {
+                transition: .5s;
+            }
+
+            a:hover {
+                color: white;
+                transform: translateY(-5px);
+            }
+
+
+        }
+
+
+
+    }
+
+    #menu-icon {
+        /* Esconde o icone na visualização do computador pois iremos
+        ver o menu normal */
+        display: none;
+    }
+
+}
+
+/* #endregion */
+
+
+/* #region animação */
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+
+}
+
+/* Animação do cursor que pisca ao lado do texto  */
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+
+
+/* #endregion */
+
+main {
+
+    /* #region home  */
+
+
+    #home {
+        height: 100dvh;
+        width: 100%;
+
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+
+            figure {
+                width: 40%;
+                height: 100%;
+
+                /* Metodo do flexbox para centralizar  */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                img {
+                    width: 400px;
+                    animation: floating 4s ease-in-out infinite;
+                }
+
+
+
+            }
+
+            .home-txt {
+                width: 60%;
+                height: 100%;
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                flex-direction: column;
+
+                p {
+                    margin: 20px 0;
+                }
+
+
+                a {
+                    width: 40%;
+                    height: 5%;
+
+                    button {
+                        width: 100%;
+                        height: 100%;
+                        background: transparent;
+                        border: 1px solid var(--cor-brilho-hover);
+                        backdrop-filter: blur(15px);
+                        border-radius: 7px;
+                        color: var(--cor-brilho-hover);
+                        font-size: 15px;
+                        transition: .5s;
+                    }
+
+                    button:hover {
+                        background-color: #200d40;
+                        color: white;
+                        cursor: pointer;
+                        transform: translateY(-7px);
+
+                    }
+
+
+
+                }
+
+                h1 {
+
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #9B4DFF;
+                    font-size: 35px;
+
+                    /* Sombra para o texto  */
+                    text-shadow: 0 0 25px rgba(118, 62, 193, 0.6);
+
+                    span {
+                        margin: 0 5px;
+                        font-size: 40px;
+                        letter-spacing: 2px;
+                        font-weight: bold;
+                        min-height: 150px;
+                        display: inline-flex;
+                        align-items: center;
+
+                        /* largura baseada na quantidade de caracteres  */
+                        width: 26ch;
+                        justify-content: flex-start;
+                        white-space: flex-start;
+                        overflow: hidden;
+
+                    }
+
+                    span::after {
+                        content: "";
+                        display: inline-block;
+                        width: 2px;
+                        height: 50px;
+                        background: #b791db;
+                        animation: blink 0.8s step-end infinite;
+
+                    }
+
+
+
+                }
+
+
+
+            }
+
+
+
+        }
+
+
+    }
+
+
+    /* #endregion */
+
+
+    #agencias {
+        height: 100dvh;
+        width: 100%;
+    }
+
+
+
+}
